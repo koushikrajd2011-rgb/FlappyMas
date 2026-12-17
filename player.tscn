@@ -13,9 +13,11 @@ script = ExtResource("1_onrkg")
 shape = SubResource("RectangleShape2D_nxxwo")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=440823305]
+scale = Vector2(3, 3)
 texture = ExtResource("2_i3pqv")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=116099751]
+position = Vector2(83, 69)
 offset = Vector2(300, 0)
 limit_top = 0
 limit_bottom = 640

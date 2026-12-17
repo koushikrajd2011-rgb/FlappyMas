@@ -2,19 +2,22 @@
 
 [ext_resource type="Script" uid="uid://c6lw2uy2gc2fs" path="res://scripts/main.gd" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://7h374u01yaea" path="res://player.tscn" id="1_ig7tw"]
-[ext_resource type="Texture2D" uid="uid://b00ig26ljqdj7" path="res://icon.svg" id="2_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://baixgm1iqneaq" path="res://land.png" id="3_h2yge"]
+[ext_resource type="Texture2D" uid="uid://buuuooq0i8g4p" path="res://bg.jpeg" id="4_1bvp3"]
+[ext_resource type="AudioStream" uid="uid://c1ow7xvnshoeq" path="res://jingle.mp3" id="5_lquwl"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_h2yge"]
-texture = ExtResource("2_0xm2m")
-texture_region_size = Vector2i(64, 64)
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1bvp3"]
+texture = ExtResource("3_h2yge")
 0:0/0 = 0
 1:0/0 = 0
-0:1/0 = 0
-1:1/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+14:1/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_nxxwo"]
-tile_size = Vector2i(64, 64)
-sources/0 = SubResource("TileSetAtlasSource_h2yge")
+sources/1 = SubResource("TileSetAtlasSource_1bvp3")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nxxwo"]
 size = Vector2(3000, 64)
@@ -23,14 +26,16 @@ size = Vector2(3000, 64)
 script = ExtResource("1_h2yge")
 
 [node name="Player" parent="." unique_id=695527687 instance=ExtResource("1_ig7tw")]
-position = Vector2(0, 320)
+position = Vector2(2, 347)
+scale = Vector2(1.5, 1.5)
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=2053693717]
 repeat_size = Vector2(1152, 0)
 repeat_times = 3
 
 [node name="TileMapLayer" type="TileMapLayer" parent="Parallax2D" unique_id=763387015]
-tile_map_data = PackedByteArray("AAD8/wAAAAAAAAAAAAD9/wAAAAAAAAAAAAD+/wAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAALAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAANAAAAAAAAAAAAAAD8/wkAAAABAAAAAAD9/wkAAAABAAAAAAD+/wkAAAABAAAAAAD//wkAAAABAAAAAAAAAAkAAAABAAAAAAABAAkAAAABAAAAAAACAAkAAAABAAAAAAADAAkAAAABAAAAAAAEAAkAAAABAAAAAAAFAAkAAAABAAAAAAAGAAkAAAABAAAAAAAHAAkAAAABAAAAAAAIAAkAAAABAAAAAAAJAAkAAAABAAAAAAAKAAkAAAABAAAAAAALAAkAAAABAAAAAAAMAAkAAAABAAAAAAANAAkAAAABAAAAAAA=")
+scale = Vector2(4, 4)
+tile_map_data = PackedByteArray("AAD8/wAAAQAOAAEAAAD9/wAAAQAOAAEAAAD+/wAAAQAOAAEAAAD//wAAAQAOAAEAAAAAAAAAAQAOAAEAAAABAAAAAQAOAAEAAAACAAAAAQAOAAEAAAADAAAAAQAOAAEAAAAEAAAAAQAOAAEAAAAFAAAAAQAOAAEAAAAGAAAAAQAOAAEAAAAHAAAAAQAOAAEAAAAIAAAAAQAOAAEAAAAJAAAAAQAOAAEAAAAKAAAAAQAOAAEAAAALAAAAAQAOAAEAAAAMAAAAAQAOAAEAAAANAAAAAQAOAAEAAAD8/wkAAQAOAAEAAAD9/wkAAQAOAAEAAAD+/wkAAQAOAAEAAAD//wkAAQAOAAEAAAAAAAkAAQAOAAEAAAABAAkAAQAOAAEAAAACAAkAAQAOAAEAAAADAAkAAQAOAAEAAAAEAAkAAQAOAAEAAAAFAAkAAQAOAAEAAAAGAAkAAQAOAAEAAAAHAAkAAQAOAAEAAAAIAAkAAQAOAAEAAAAJAAkAAQAOAAEAAAAKAAkAAQAOAAEAAAALAAkAAQAOAAEAAAAMAAkAAQAOAAEAAAANAAkAAQAOAAEAAADp/wkAAQAOAAEAAADq/wkAAQAOAAEAAADr/wkAAQAOAAEAAADs/wkAAQAOAAEAAADt/wkAAQAOAAEAAADu/wkAAQAOAAEAAADv/wkAAQAOAAEAAADw/wkAAQAOAAEAAADx/wkAAQAOAAEAAADy/wkAAQAOAAEAAADz/wkAAQAOAAEAAAD0/wkAAQAOAAEAAAD1/wkAAQAOAAEAAAD2/wkAAQAOAAEAAAD3/wkAAQAOAAEAAAD4/wkAAQAOAAEAAAD5/wkAAQAOAAEAAAD6/wkAAQAOAAEAAAD7/wkAAQAOAAEAAAAOAAkAAQAOAAEAAAAPAAkAAQAOAAEAAAAQAAkAAQAOAAEAAAARAAkAAQAOAAEAAAASAAkAAQAOAAEAAAATAAkAAQAOAAEAAAAUAAkAAQAOAAEAAAAVAAkAAQAOAAEAAADp/wAAAQAOAAEAAADq/wAAAQAOAAEAAADr/wAAAQAOAAEAAADs/wAAAQAOAAEAAADt/wAAAQAOAAEAAADu/wAAAQAOAAEAAADv/wAAAQAOAAEAAADw/wAAAQAOAAEAAADx/wAAAQAOAAEAAADy/wAAAQAOAAEAAADz/wAAAQAOAAEAAAD0/wAAAQAOAAEAAAD1/wAAAQAOAAEAAAD2/wAAAQAOAAEAAAD3/wAAAQAOAAEAAAD4/wAAAQAOAAEAAAD5/wAAAQAOAAEAAAD6/wAAAQAOAAEAAAD7/wAAAQAOAAEAAAAOAAAAAQAOAAEAAAAPAAAAAQAOAAEAAAAQAAAAAQAOAAEAAAARAAAAAQAOAAEAAAASAAAAAQAOAAEAAAATAAAAAQAOAAEAAAAUAAAAAQAOAAEAAAAVAAAAAQAOAAEAAAAWAAAAAQAOAAEAAAAXAAAAAQAOAAEAAAA=")
 tile_set = SubResource("TileSet_nxxwo")
 
 [node name="Borders" type="StaticBody2D" parent="." unique_id=2031513336]
@@ -42,3 +47,41 @@ shape = SubResource("RectangleShape2D_nxxwo")
 [node name="Floor" type="CollisionShape2D" parent="Borders" unique_id=154878125]
 position = Vector2(0, 608)
 shape = SubResource("RectangleShape2D_nxxwo")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1508551834]
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=948572722]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 70.0
+offset_bottom = 137.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 48
+text = "0"
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="UI" unique_id=1709333928]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "Press Space to Jump"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2122887876]
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1700348194]
+offset_left = -146.0
+offset_right = 1155.0
+offset_bottom = 575.0
+texture = ExtResource("4_1bvp3")
+stretch_mode = 6
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=71340147]
+stream = ExtResource("5_lquwl")
+volume_db = -12.0
+autoplay = true

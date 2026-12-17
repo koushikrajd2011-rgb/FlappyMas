@@ -1,3 +1,46 @@
 [gd_scene format=3 uid="uid://cdb75oh4kvyqt"]
 
+[ext_resource type="Script" uid="uid://dguqi5lgu2te4" path="res://scripts/trees.gd" id="1_el68p"]
+[ext_resource type="Texture2D" uid="uid://bhok6bhb566di" path="res://tree.png" id="2_slfv4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nxxwo"]
+size = Vector2(64, 400)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_twhby"]
+size = Vector2(64, 400)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_skx8t"]
+size = Vector2(10, 200)
+
 [node name="Trees" type="Node2D" unique_id=1785028280]
+script = ExtResource("1_el68p")
+
+[node name="TopTree" type="StaticBody2D" parent="." unique_id=1887724535]
+
+[node name="Sprite2D" type="Sprite2D" parent="TopTree" unique_id=1175694879]
+position = Vector2(0, 260)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_slfv4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopTree" unique_id=1839846222]
+position = Vector2(0, -310)
+shape = SubResource("RectangleShape2D_nxxwo")
+
+[node name="BottomTree" type="StaticBody2D" parent="." unique_id=1496222609]
+
+[node name="Sprite2D" type="Sprite2D" parent="BottomTree" unique_id=374363035]
+position = Vector2(-1, -268)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_slfv4")
+flip_v = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomTree" unique_id=2031870184]
+position = Vector2(0, 310)
+shape = SubResource("RectangleShape2D_twhby")
+
+[node name="ScoreZone" type="Area2D" parent="." unique_id=911819005]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreZone" unique_id=439728567]
+shape = SubResource("RectangleShape2D_skx8t")
+
+[connection signal="body_entered" from="ScoreZone" to="." method="_on_score_zone_body_entered"]
